@@ -11,7 +11,8 @@ type Device = {
   type: DeviceType;
   x: number;
   y: number;
-  capacity?: number; // 加湿能力 (mL/h)
+  capacity?: number; // 加湿能力 (mL/h) - 加湿器用
+  windStrength?: number; // 風量 - エアコン用
   direction: Direction; // 方向
 };
 
@@ -152,6 +153,15 @@ class Simulator {
       }
     });
 
+    // エアコンの風量変更
+    document.getElementById('windStrength')!.addEventListener('change', (e) => {
+      const value = parseInt((e.target as HTMLSelectElement).value);
+      // 選択中のエアコンがあれば、その設定を更新
+      if (this.selectedDevice && this.selectedDevice.type === 'aircon') {
+        this.selectedDevice.windStrength = value;
+      }
+    });
+
     // マウスイベント
     this.canvas.addEventListener('mousedown', this.handleMouseDown.bind(this));
     this.canvas.addEventListener('mousemove', this.handleMouseMove.bind(this));
@@ -202,17 +212,25 @@ class Simulator {
     // 機器の配置
     if (this.mode === 'aircon' || this.mode === 'humidifier') {
       const capacity = parseInt((document.getElementById('humidityCapacity') as HTMLSelectElement).value);
-      this.devices.push({
+      const windStrength = parseInt((document.getElementById('windStrength') as HTMLSelectElement).value);
+      const newDevice: Device = {
         id: Date.now().toString(),
         type: this.mode,
         x: point.x,
         y: point.y,
         capacity: this.mode === 'humidifier' ? capacity : undefined,
+        windStrength: this.mode === 'aircon' ? windStrength : undefined,
         direction: 'down' // デフォルト方向
-      });
+      };
+      this.devices.push(newDevice);
+
+      // 追加した機器を選択状態にする
+      this.selectedDevice = newDevice;
+
       this.mode = 'none';
       this.canvas.style.cursor = 'default';
       this.updateHelpHighlight();
+      this.updateDeviceSettings();
     }
   }
 
@@ -365,18 +383,34 @@ class Simulator {
 
   private updateDeviceSettings() {
     const titleEl = document.getElementById('deviceSettingsTitle')!;
+    const humidifierSettingsEl = document.getElementById('humidifierSettings')!;
+    const airconSettingsEl = document.getElementById('airconSettings')!;
     const capacityEl = document.getElementById('humidityCapacity') as HTMLSelectElement;
+    const windStrengthEl = document.getElementById('windStrength') as HTMLSelectElement;
     const noteEl = document.getElementById('deviceSettingsNote')!;
 
-    if (this.selectedDevice && this.selectedDevice.type === 'humidifier') {
-      // 選択中の加湿器の設定を表示
-      titleEl.textContent = '選択中の加湿器設定';
-      capacityEl.value = (this.selectedDevice.capacity || 500).toString();
-      noteEl.textContent = '※設定を変更すると、選択中の加湿器に反映されます';
+    if (this.selectedDevice) {
+      if (this.selectedDevice.type === 'humidifier') {
+        // 選択中の加湿器の設定を表示
+        titleEl.textContent = '選択中の加湿器設定';
+        humidifierSettingsEl.style.display = 'block';
+        airconSettingsEl.style.display = 'none';
+        capacityEl.value = (this.selectedDevice.capacity || 500).toString();
+        noteEl.textContent = '※設定を変更すると、選択中の加湿器に反映されます';
+      } else if (this.selectedDevice.type === 'aircon') {
+        // 選択中のエアコンの設定を表示
+        titleEl.textContent = '選択中のエアコン設定';
+        humidifierSettingsEl.style.display = 'none';
+        airconSettingsEl.style.display = 'block';
+        windStrengthEl.value = (this.selectedDevice.windStrength || 3).toString();
+        noteEl.textContent = '※設定を変更すると、選択中のエアコンに反映されます';
+      }
     } else {
-      // 新規加湿器の設定
-      titleEl.textContent = '新規加湿器設定';
-      noteEl.textContent = '※加湿器を選択すると、個別に設定を変更できます';
+      // 新規機器の設定
+      titleEl.textContent = '新規機器設定';
+      humidifierSettingsEl.style.display = 'block';
+      airconSettingsEl.style.display = 'block';
+      noteEl.textContent = '※機器を選択すると、個別に設定を変更できます';
     }
   }
 
@@ -711,7 +745,7 @@ class Simulator {
           }
         } else if (device.type === 'aircon') {
           // エアコン: 方向に応じて風を送る
-          const windStrength = 3;
+          const windStrength = device.windStrength || 3;
           const directionMap = {
             up: { dx: 0, dy: -1, offsetY: -25 },
             down: { dx: 0, dy: 1, offsetY: 25 },

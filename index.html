@@ -31,20 +31,37 @@
         </label>
       </div>
       <div class="settings">
-        <h3 id="deviceSettingsTitle">新規加湿器設定</h3>
-        <label>
-          定格加湿能力:
-          <select id="humidityCapacity">
-            <option value="300">300 mL/h (8畳/5畳)</option>
-            <option value="500" selected>500 mL/h (14畳/8.5畳)</option>
-            <option value="700">700 mL/h (19畳/12畳)</option>
-            <option value="1000">1000 mL/h (28畳/17畳)</option>
-            <option value="1500">1500 mL/h (42畳/25畳)</option>
-            <option value="2000">2000 mL/h (56畳/34畳)</option>
-            <option value="2300">2300 mL/h (64畳/39畳)</option>
-          </select>
-        </label>
-        <p id="deviceSettingsNote">※加湿器を選択すると、個別に設定を変更できます</p>
+        <h3 id="deviceSettingsTitle">機器設定</h3>
+        <div id="humidifierSettings">
+          <label>
+            定格加湿能力:
+            <select id="humidityCapacity">
+              <option value="300">300 mL/h</option>
+              <option value="500" selected>500 mL/h</option>
+              <option value="600">600 mL/h</option>
+              <option value="700">700 mL/h</option>
+              <option value="800">800 mL/h</option>
+              <option value="900">900 mL/h</option>
+              <option value="1000">1000 mL/h</option>
+              <option value="1500">1500 mL/h</option>
+              <option value="2000">2000 mL/h</option>
+              <option value="2300">2300 mL/h</option>
+            </select>
+          </label>
+        </div>
+        <div id="airconSettings" style="display: none;">
+          <label>
+            風量:
+            <select id="windStrength">
+              <option value="1">弱 (1)</option>
+              <option value="2">中弱 (2)</option>
+              <option value="3" selected>中 (3)</option>
+              <option value="4">中強 (4)</option>
+              <option value="5">強 (5)</option>
+            </select>
+          </label>
+        </div>
+        <p id="deviceSettingsNote">※機器を選択すると、個別に設定を変更できます</p>
       </div>
       <div class="info">
         <p>操作方法:</p>
