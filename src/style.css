@@ -111,3 +111,32 @@ button.active {
   flex: 1;
   cursor: crosshair;
 }
+
+.github-link {
+  margin-top: 20px;
+  padding: 15px;
+  text-align: center;
+}
+
+.github-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: #24292e;
+  text-decoration: none;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  background: #fafbfc;
+  font-size: 14px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.github-link a:hover {
+  background: #f3f4f6;
+  border-color: #d0d7de;
+}
+
+.github-link svg {
+  flex-shrink: 0;
+}
