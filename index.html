@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加湿器シミュレーター</title>
+</head>
+<body>
+  <div id="app">
+    <div class="controls">
+      <h1>加湿器シミュレーター</h1>
+      <div class="control-panel">
+        <button id="addRoom">部屋を追加</button>
+        <button id="addWall">壁を追加</button>
+        <button id="addAircon">エアコンを追加</button>
+        <button id="addHumidifier">加湿器を追加</button>
+        <button id="rotateDevice">選択中の機器を回転</button>
+        <button id="clear">クリア</button>
+        <button id="simulate">シミュレーション開始/停止</button>
+      </div>
+      <div class="settings">
+        <h3>背景画像</h3>
+        <label>
+          間取り図をアップロード:
+          <input type="file" id="backgroundImage" accept="image/*">
+        </label>
+        <label>
+          背景の透明度:
+          <input type="range" id="backgroundOpacity" min="0" max="100" value="50">
+          <span id="opacityValue">50%</span>
+        </label>
+      </div>
+      <div class="settings">
+        <h3 id="deviceSettingsTitle">新規加湿器設定</h3>
+        <label>
+          定格加湿能力:
+          <select id="humidityCapacity">
+            <option value="300">300 mL/h (8畳/5畳)</option>
+            <option value="500" selected>500 mL/h (14畳/8.5畳)</option>
+            <option value="700">700 mL/h (19畳/12畳)</option>
+            <option value="1000">1000 mL/h (28畳/17畳)</option>
+            <option value="1500">1500 mL/h (42畳/25畳)</option>
+            <option value="2000">2000 mL/h (56畳/34畳)</option>
+            <option value="2300">2300 mL/h (64畳/39畳)</option>
+          </select>
+        </label>
+        <p id="deviceSettingsNote">※加湿器を選択すると、個別に設定を変更できます</p>
+      </div>
+      <div class="info">
+        <p>操作方法:</p>
+        <ul>
+          <li id="help-room">部屋を追加: クリック&ドラッグで矩形を描画</li>
+          <li id="help-wall">壁を追加: クリック&ドラッグで矩形を描画</li>
+          <li id="help-device">機器を追加: クリックで配置</li>
+          <li id="help-select">選択: 機器をクリック</li>
+          <li id="help-move">移動: 機器をドラッグ</li>
+          <li id="help-delete">削除: 機器を右クリック</li>
+        </ul>
+      </div>
+    </div>
+    <canvas id="canvas"></canvas>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
